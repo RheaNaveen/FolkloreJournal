@@ -1,0 +1,6 @@
+{
+  "name": "Forklore",
+  "description": "Every bite has a story. A private food, café, and travel stay journal with bill scanning, dish reviews, comparisons, and wishlists.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

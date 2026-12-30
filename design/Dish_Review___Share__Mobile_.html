@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forklore — Dish Review &amp; Share (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8470357740cdd2d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vanilla-cream': '#FFF5E9',
+        'on-vanilla-cream': '#393B48',
+        'surface': '#FFFFFF',
+        'on-surface': '#393B48',
+        'surface-warm': '#F9EFE3',
+        'surface-border': '#EBE1D5',
+        'deep-ink': '#393B48',
+        'ink-muted': '#5C5D6C',
+        'ink-subtle': '#757685',
+        'juicy-coral': '#F26B55',
+        'on-juicy-coral': '#291714',
+        'coral-deep': '#A93625',
+        'on-coral-deep': '#FFFFFF',
+        'coral-tint': '#FFEDEA',
+        'mango-yellow': '#F5B94C',
+        'on-mango-yellow': '#281900',
+        'mango-tint': '#FFEED9',
+        'berry-pink': '#D96883',
+        'on-berry-pink': '#3F0016',
+        'berry-deep': '#A03B56',
+        'on-berry-deep': '#FFFFFF',
+        'berry-tint': '#FFECEE',
+        'fresh-teal': '#438F83',
+        'on-fresh-teal': '#001F1C',
+        'teal-deep': '#146A5F',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E6F4F1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Open Sans"', 'sans-serif'],
+        'headline': ['"Open Sans"', 'sans-serif'],
+        'title': ['"Open Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-vanilla-cream text-deep-ink font-body min-h-screen flex flex-col">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-20 bg-surface border-b border-surface-border px-page-margin-mobile py-3 flex items-center justify-between gap-gutter-sm">
+    <a href="../restaurant-detail/RestaurantDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-deep-ink min-w-0">
+      <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_back</span>
+      <span class="truncate">Nawab&#39;s Courtyard</span>
+    </a>
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-warm border border-surface-border font-label text-label-sm text-ink-muted shrink-0">
+      <span class="material-symbols-outlined text-body-md text-fresh-teal" aria-hidden="true">lock</span>
+      Private entry
+    </span>
+  </header>
+
+  <!-- Mobile Main Content -->
+  <main class="px-page-margin-mobile py-gutter-lg pb-24 flex flex-col gap-gutter-lg flex-1">
+    <!-- Dish Review Diary Card -->
+    <section class="bg-surface rounded-md border border-surface-border p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <span class="font-label text-label-sm text-coral-deep">Dish Review · 14 Dec 2026</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink mt-0.5">Chicken Dum Biryani</h1>
+          <p class="font-body text-body-sm text-ink-muted">Nawab&#39;s Courtyard · Vijayawada</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="font-mono text-title-lg text-deep-ink tabular-nums">₹280</span>
+          <p class="font-body text-label-sm text-ink-muted">Qty: 1</p>
+        </div>
+      </div>
+
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoYl6IE62V1IIjzuozHGIKu0UuThITh6Ik2a91NbbTAczqtIBKdogwHgj-cp1CZ6Ocx2lAEsxR58uJMQw8hxs8jxSpU13Q1AuTIhWg0xeJKQzYV0UM5kP-VyEUTgSWAhAYgD1FhCTi3M0HNscYb_q8aDdhU2Ce4SlChQ0-0GgaLzcCihCPBXWGPze0Qh2V-jdoYxmEqKcWHWlG5CVliImx8fuSvr4ZN2p6RpyQJ3YgFOmzaxrBNw" alt="Chicken Dum Biryani" class="w-full h-48 object-cover rounded" data-stitch-original-src="f6d87d19bdfa65af===../../images/dish_biryani.jpg">
+
+      <!-- 1 to 5 Star Rating -->
+      <div class="flex flex-col gap-gutter-xs bg-surface-warm p-gutter-sm rounded">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-deep-ink">Personal Rating</span>
+          <span class="font-label text-label-sm text-on-mango-yellow bg-mango-tint px-2.5 py-0.5 rounded-full">5.0 — Loved it</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs text-mango-yellow">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        </div>
+        <p class="font-body text-label-sm text-ink-muted">1 Terrible · 3 Average · 5 Absolutely loved it</p>
+      </div>
+
+      <!-- Personal Notes -->
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-deep-ink">Personal Notes</span>
+        <textarea rows="3" class="w-full rounded bg-vanilla-cream border border-surface-border p-gutter-sm font-body text-body-md text-deep-ink">The best biryani I&#39;ve tried so far. Fragrant saffron basmati, tender spiced chicken, and cool mint raita. Portion was generous for one.</textarea>
+      </label>
+
+      <!-- Tasting Tags -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-deep-ink">Tasting Tags</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" aria-pressed="true" class="px-3 py-1 rounded-full bg-coral-tint text-coral-deep border border-juicy-coral font-label text-label-sm">Must try</button>
+          <button type="button" aria-pressed="true" class="px-3 py-1 rounded-full bg-teal-tint text-teal-deep border border-fresh-teal font-label text-label-sm">Perfectly cooked</button>
+          <button type="button" aria-pressed="true" class="px-3 py-1 rounded-full bg-teal-tint text-teal-deep border border-fresh-teal font-label text-label-sm">Worth the price</button>
+          <button type="button" aria-pressed="false" class="px-3 py-1 rounded-full bg-surface border border-surface-border text-ink-muted font-label text-label-sm">Great portion</button>
+          <button type="button" aria-pressed="false" class="px-3 py-1 rounded-full bg-surface border border-surface-border text-ink-muted font-label text-label-sm">Too spicy</button>
+        </div>
+      </div>
+
+      <!-- Would you order this again? -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-deep-ink">Order again?</span>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" aria-pressed="true" class="py-2 rounded-full bg-teal-deep text-on-teal-deep font-label text-label-sm">Definitely</button>
+          <button type="button" aria-pressed="false" class="py-2 rounded-full bg-surface border border-surface-border text-deep-ink font-label text-label-sm">Maybe</button>
+          <button type="button" aria-pressed="false" class="py-2 rounded-full bg-surface border border-surface-border text-deep-ink font-label text-label-sm">Never</button>
+        </div>
+      </div>
+
+      <button type="button" class="w-full py-3 rounded-full bg-coral-deep text-on-coral-deep font-label text-label-lg mt-1">
+        Save Dish Review
+      </button>
+    </section>
+
+    <!-- Shareable Single Review Card -->
+    <section class="bg-surface rounded-md border border-surface-border p-gutter-md flex flex-col gap-gutter-md">
+      <div>
+        <h2 class="font-headline text-headline-sm text-deep-ink">Share This Single Review</h2>
+        <p class="font-body text-body-sm text-ink-muted">Only this card is shared. Your journal stays private.</p>
+      </div>
+
+      <!-- Shareable Card Preview -->
+      <div class="rounded-lg bg-vanilla-cream border border-surface-border p-gutter-md flex flex-col gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoYl6IE62V1IIjzuozHGIKu0UuThITh6Ik2a91NbbTAczqtIBKdogwHgj-cp1CZ6Ocx2lAEsxR58uJMQw8hxs8jxSpU13Q1AuTIhWg0xeJKQzYV0UM5kP-VyEUTgSWAhAYgD1FhCTi3M0HNscYb_q8aDdhU2Ce4SlChQ0-0GgaLzcCihCPBXWGPze0Qh2V-jdoYxmEqKcWHWlG5CVliImx8fuSvr4ZN2p6RpyQJ3YgFOmzaxrBNw" alt="Chicken Dum Biryani" class="w-full h-40 object-cover rounded" data-stitch-original-src="f6d87d19bdfa65af===../../images/dish_biryani.jpg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-mango-tint text-on-mango-yellow font-label text-label-sm">5.0 ★ · Definitely again</span>
+            <span class="font-mono text-mono-md text-deep-ink tabular-nums">₹280</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-deep-ink">Chicken Dum Biryani</h3>
+          <p class="font-body text-body-sm text-ink-muted">Nawab&#39;s Courtyard · Vijayawada</p>
+          <p class="font-body text-body-sm text-deep-ink mt-1">&#34;The best biryani I&#39;ve tried so far.&#34;</p>
+        </div>
+        <div class="pt-gutter-sm border-t border-surface-border flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-juicy-coral" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M9 4v7.5a3.5 3.5 0 0 0 3.5 3.5h0A3.5 3.5 0 0 0 16 11.5V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12.5 4v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M20 6c0 5-2 7.5-2 11.5V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-display text-title-md text-deep-ink">Forklore</span>
+          </div>
+          <span class="font-body text-label-sm text-ink-muted">Every bite has a story.</span>
+        </div>
+      </div>
+
+      <!-- Share Controls -->
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" class="inline-flex items-center justify-center gap-1 py-2.5 px-2 rounded-full bg-surface border border-surface-border font-label text-label-sm text-deep-ink">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+          Copy
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-1 py-2.5 px-2 rounded-full bg-teal-deep text-on-teal-deep font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+          WhatsApp
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-1 py-2.5 px-2 rounded-full bg-coral-deep text-on-coral-deep font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+          Save
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-surface-border px-gutter-sm py-2 flex items-center justify-around">
+    <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../my-journal/MyJournal.html" class="flex flex-col items-center gap-0.5 text-coral-deep">
+      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">Journal</span>
+    </a>
+    <a href="../add-experience-mobile/AddExperienceMobile.html" class="flex flex-col items-center gap-0.5 text-coral-deep">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+      <span class="font-label text-label-sm">Add</span>
+    </a>
+    <a href="../wishlist-favourites/WishlistFavourites.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+      <span class="font-label text-label-sm">Wishlist</span>
+    </a>
+    <a href="../settings-auth/SettingsAuth.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm">Profile</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

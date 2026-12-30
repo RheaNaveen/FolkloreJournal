@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forklore — Search &amp; Memory Discovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8470357740cdd2d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vanilla-cream': '#FFF5E9',
+        'on-vanilla-cream': '#393B48',
+        'surface': '#FFFFFF',
+        'on-surface': '#393B48',
+        'surface-warm': '#F9EFE3',
+        'surface-border': '#EBE1D5',
+        'deep-ink': '#393B48',
+        'ink-muted': '#5C5D6C',
+        'ink-subtle': '#757685',
+        'juicy-coral': '#F26B55',
+        'on-juicy-coral': '#291714',
+        'coral-deep': '#A93625',
+        'on-coral-deep': '#FFFFFF',
+        'coral-tint': '#FFEDEA',
+        'mango-yellow': '#F5B94C',
+        'on-mango-yellow': '#281900',
+        'mango-tint': '#FFEED9',
+        'berry-pink': '#D96883',
+        'on-berry-pink': '#3F0016',
+        'berry-deep': '#A03B56',
+        'on-berry-deep': '#FFFFFF',
+        'berry-tint': '#FFECEE',
+        'fresh-teal': '#438F83',
+        'on-fresh-teal': '#001F1C',
+        'teal-deep': '#146A5F',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E6F4F1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Open Sans"', 'sans-serif'],
+        'headline': ['"Open Sans"', 'sans-serif'],
+        'title': ['"Open Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-vanilla-cream text-deep-ink font-body min-h-screen flex">
+
+  <!-- Fixed Left Sidebar -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-surface-border min-h-screen flex-col justify-between p-gutter-lg">
+    <div class="flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7 text-juicy-coral shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M9 4v7.5a3.5 3.5 0 0 0 3.5 3.5h0A3.5 3.5 0 0 0 16 11.5V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M12.5 4v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M20 6c0 5-2 7.5-2 11.5V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-headline-md text-deep-ink tracking-tight">Forklore</span>
+        </div>
+        <p class="font-body text-body-sm text-ink-muted">Every bite has a story.</p>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../my-journal/MyJournal.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg">My Journal</span>
+        </a>
+        <a href="../add-experience/AddExperience.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg">Add Experience</span>
+        </a>
+        <a href="../search-memories/SearchMemories.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-coral-tint text-coral-deep font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">travel_explore</span>
+          <span data-design-text-token="label-lg">Explore My Memories</span>
+        </a>
+        <a href="../dish-comparison/DishComparison.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-lg">Dish Comparisons</span>
+        </a>
+        <a href="../wishlist-favourites/WishlistFavourites.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">bookmark</span>
+          <span data-design-text-token="label-lg">Wishlist</span>
+        </a>
+        <a href="../wishlist-favourites/WishlistFavourites.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">star</span>
+          <span data-design-text-token="label-lg">Favourites</span>
+        </a>
+        <a href="../hotels-stays/HotelsStays.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">hotel</span>
+          <span data-design-text-token="label-lg">Hotels &amp; Stays</span>
+        </a>
+        <a href="../settings-auth/SettingsAuth.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-deep-ink hover:bg-surface-warm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-ink-muted" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t border-surface-border flex items-center gap-gutter-sm text-ink-muted">
+      <span class="material-symbols-outlined text-body-lg text-fresh-teal" aria-hidden="true">lock</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm">Private journal by default</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="px-gutter-md lg:px-gutter-xl py-gutter-lg border-b border-surface-border bg-vanilla-cream flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-ink-muted">Explore My Memories</span>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfgWMdrxegLla0jpk-YZVjAEgQfJ9OiOz-4TcHYoN_XWDtzkYUpghKqNFn67PW3LmS_v1XomEb8V4hVMIoIoSlQbK-HYfZA3witkw8DLyBKyvEtshZsZ2jZvn9XfJvkgiC6OW1Kl6ILZqJO6DN63VtZncPLNhHUA2mRndnlpKHIHX8hxVX0i97YYibeh0b5Uq9RW_S2zoT4iSBozgMPVhVxqxulEVYp9VcaDy1hs88N7K8HcM6" alt="Ananya Rao" class="w-10 h-10 rounded-full object-cover border border-surface-border" data-stitch-original-src="cdcf1a455d782036===../../images/avatar_user.jpg">
+    </header>
+
+    <main class="p-gutter-md lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Memory Search Bar -->
+      <section class="bg-surface rounded-md border border-surface-border p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">Find Any Flavour Memory</h1>
+        <label class="relative flex items-center">
+          <span class="material-symbols-outlined text-coral-deep absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" value="cheesecake" placeholder="Search dishes, places, cities, notes, or tags..." class="w-full rounded-full bg-vanilla-cream border border-surface-border pl-12 pr-gutter-lg py-3 font-body text-body-lg text-deep-ink focus:border-juicy-coral focus:ring-1 focus:ring-juicy-coral">
+        </label>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-ink-muted">Quick recall:</span>
+          <button type="button" class="px-3 py-1 rounded-full bg-coral-tint text-coral-deep font-label text-label-sm">cheesecake</button>
+          <button type="button" class="px-3 py-1 rounded-full bg-surface-warm text-deep-ink font-label text-label-sm">too sweet</button>
+          <button type="button" class="px-3 py-1 rounded-full bg-surface-warm text-deep-ink font-label text-label-sm">Chennai</button>
+          <button type="button" class="px-3 py-1 rounded-full bg-surface-warm text-deep-ink font-label text-label-sm">Never again</button>
+        </div>
+      </section>
+
+      <!-- Grouped Results: Dishes, Places, Past Experiences, Wishlist -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Dishes -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-deep-ink">Dishes (2)</h2>
+          <a href="../dish-review/DishReview.html" class="bg-surface rounded-md border border-surface-border p-gutter-md flex items-center gap-gutter-md hover:border-juicy-coral">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqEPTjlcP5vfWUCJc0aPAzO32n4qhHr-rMSDCKX5sgzpviYSjsTgXpGtC12XuI1fotUS5qX67ggdFKx0IP1Yj6s05b-rFni_xPqZ8pRSFpB1oMrnAt3IHagCW3mNY3xPI4DVvC1sEx51JmFFE7R41CQjaMP3PmIEn4xxyqfcARUH7lbwZ9QRuRPJpFAnnBzkYDw0FcxRECOPZ1z9oRVawjoOzH9s9RbxN6b9Jvv6dexCTq7ISWHZ7LXOA" alt="Burnt Basque Cheesecake" class="w-20 h-20 rounded object-cover shrink-0" data-stitch-original-src="92c8e4f1bab1d3f6===../../images/dish_cheesecake.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-md text-deep-ink">Burnt Basque Cheesecake</h3>
+              <p class="font-body text-body-sm text-ink-muted">Amethyst Café · Chennai · ₹220</p>
+              <p class="font-body text-body-sm text-ink-muted mt-1">4.8 ★ · &#34;Creamy centre, lovely under the trees.&#34;</p>
+            </div>
+          </a>
+          <a href="../dish-review/DishReview.html" class="bg-surface rounded-md border border-surface-border p-gutter-md flex items-center gap-gutter-md hover:border-juicy-coral">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqm-7POjA22QEjWLPpvhvjZIhmhhP9jXxCiR_l2yen7OQZg-k-FxfvIRw8d2xzHAu_yh8ELe7OkvY-3WvKmFTXug7ld0pxkUV_yB_zyPFNSqMmSQDPQi_Kp8zHd2aL1yuy2NB98jykvtbqcskzMWOFP-RqPcRziab8MsrwU3hjxR_q1hvUBZ2H9DZWWLgNx3Ph8r3TcGJxxK6JZe5aAuAcJemSilz8R9LOvZn8c1PNGruhLtHb" alt="Biscoff Cheesecake" class="w-20 h-20 rounded object-cover shrink-0" data-stitch-original-src="05a294ccc1577460===../../images/dish_brownie.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-md text-deep-ink">Biscoff Baked Cheesecake</h3>
+              <p class="font-body text-body-sm text-ink-muted">Paperback Roasters · Bengaluru · ₹260</p>
+              <p class="font-body text-body-sm text-ink-muted mt-1">2.5 ★ · &#34;A little too sweet for my taste.&#34;</p>
+            </div>
+          </a>
+        </section>
+
+        <!-- Places & Past Experiences & Wishlist -->
+        <div class="flex flex-col gap-gutter-lg">
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-deep-ink">Places (1)</h2>
+            <a href="../restaurant-detail/RestaurantDetail.html" class="bg-surface rounded-md border border-surface-border p-gutter-md flex items-center justify-between hover:border-juicy-coral">
+              <div>
+                <h3 class="font-title text-title-md text-deep-ink">Amethyst Café</h3>
+                <p class="font-body text-body-sm text-ink-muted">Royapettah, Chennai · 3 visits · 4.5 ★</p>
+              </div>
+              <span class="font-label text-label-md text-coral-deep">View place</span>
+            </a>
+          </section>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-deep-ink">Past Experiences (1)</h2>
+            <div class="bg-surface rounded-md border border-surface-border p-gutter-md">
+              <span class="font-mono text-body-sm text-ink-muted">08 Dec 2026</span>
+              <h3 class="font-title text-title-md text-deep-ink">Afternoon Tea at Amethyst</h3>
+              <p class="font-body text-body-sm text-ink-muted">&#34;Ordered Burnt Basque Cheesecake and pour-over with Meera.&#34;</p>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-deep-ink">Wishlist (1)</h2>
+            <div class="bg-berry-tint rounded-md border border-surface-border p-gutter-md flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-deep-ink">Matcha Basque Cheesecake</h3>
+                <p class="font-body text-body-sm text-ink-muted">Koji Bakehouse · Bengaluru · Must Try</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface text-berry-deep font-label text-label-sm">Saved</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

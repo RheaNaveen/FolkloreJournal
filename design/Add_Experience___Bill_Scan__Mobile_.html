@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forklore — Add Experience &amp; Bill Scan (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8470357740cdd2d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vanilla-cream': '#FFF5E9',
+        'on-vanilla-cream': '#393B48',
+        'surface': '#FFFFFF',
+        'on-surface': '#393B48',
+        'surface-warm': '#F9EFE3',
+        'surface-border': '#EBE1D5',
+        'deep-ink': '#393B48',
+        'ink-muted': '#5C5D6C',
+        'ink-subtle': '#757685',
+        'juicy-coral': '#F26B55',
+        'on-juicy-coral': '#291714',
+        'coral-deep': '#A93625',
+        'on-coral-deep': '#FFFFFF',
+        'coral-tint': '#FFEDEA',
+        'mango-yellow': '#F5B94C',
+        'on-mango-yellow': '#281900',
+        'mango-tint': '#FFEED9',
+        'berry-pink': '#D96883',
+        'on-berry-pink': '#3F0016',
+        'berry-deep': '#A03B56',
+        'on-berry-deep': '#FFFFFF',
+        'berry-tint': '#FFECEE',
+        'fresh-teal': '#438F83',
+        'on-fresh-teal': '#001F1C',
+        'teal-deep': '#146A5F',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E6F4F1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Open Sans"', 'sans-serif'],
+        'headline': ['"Open Sans"', 'sans-serif'],
+        'title': ['"Open Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-vanilla-cream text-deep-ink font-body min-h-screen flex flex-col">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-20 bg-surface border-b border-surface-border px-page-margin-mobile py-3 flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <a href="../home-mobile/HomeMobile.html" aria-label="Back to Home" class="w-9 h-9 rounded-full bg-surface-warm flex items-center justify-center text-deep-ink shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-1.5 min-w-0">
+        <svg class="w-5 h-5 text-juicy-coral shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M9 4v7.5a3.5 3.5 0 0 0 3.5 3.5h0A3.5 3.5 0 0 0 16 11.5V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M12.5 4v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M20 6c0 5-2 7.5-2 11.5V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div class="flex flex-col min-w-0">
+          <span class="font-display text-title-md text-deep-ink leading-none">Forklore</span>
+          <span class="font-body text-label-sm text-ink-muted truncate">Every bite has a story.</span>
+        </div>
+      </div>
+    </div>
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-warm border border-surface-border font-label text-label-sm text-ink-muted shrink-0">
+      <span class="material-symbols-outlined text-body-md text-fresh-teal" aria-hidden="true">lock</span>
+      Private
+    </span>
+  </header>
+
+  <!-- Mobile Main Content -->
+  <main class="px-page-margin-mobile py-gutter-lg pb-24 flex flex-col gap-gutter-lg flex-1">
+    <!-- Title & Type Switcher -->
+    <section class="flex flex-col gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Log a New Memory</h1>
+        <p class="font-body text-body-sm text-ink-muted mt-0.5">Step 2 of 3 · Extract dishes from your bill or add manually.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-surface p-1.5 rounded-full border border-surface-border">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-coral-tint text-coral-deep font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">restaurant</span>
+          Food &amp; Dining
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-ink-muted font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">hotel</span>
+          Hotel &amp; Stay
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Progress Stepper -->
+    <div class="grid grid-cols-3 gap-gutter-xs">
+      <div class="flex items-center justify-center gap-1 py-2 px-2 rounded-md bg-surface border border-surface-border">
+        <span class="material-symbols-outlined text-body-md text-fresh-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm text-deep-ink">1. Place</span>
+      </div>
+      <div class="flex items-center justify-center gap-1 py-2 px-2 rounded-md bg-coral-tint border border-juicy-coral">
+        <span class="material-symbols-outlined text-body-md text-coral-deep" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm text-coral-deep">2. Scan Bill</span>
+      </div>
+      <div class="flex items-center justify-center gap-1 py-2 px-2 rounded-md bg-surface border border-surface-border">
+        <span class="material-symbols-outlined text-body-md text-ink-muted" aria-hidden="true">star</span>
+        <span class="font-label text-label-sm text-ink-muted">3. Rate</span>
+      </div>
+    </div>
+
+    <!-- Uploaded Bill Card -->
+    <section class="bg-surface rounded-md border border-surface-border p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-deep-ink">Uploaded Bill</h2>
+        <span class="px-2.5 py-0.5 rounded-full bg-teal-tint text-teal-deep font-label text-label-sm">AI Vision Ready</span>
+      </div>
+
+      <div class="rounded border border-surface-border overflow-hidden bg-surface-warm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5iQv5tss-sXVnZ_keOHcdGbmGcWD_lr4pVYEwkKJeIKlOlM9R93PgNynYZ2MmvviySqyH4ZxImeTlCCY5flsc4DcDVVyzpmSix8Q1mEs_TDnLuO_Lnkh3t7RnzFfGDSqxuqn3M9pMNwa2khM86Xrh5qYeaopDM9F0rkwXtK780TiUFZPUhh33hmqObT6oNgBPWwCgvGNo3wbddE1VbYsx6wbPjFTabkfW01gHOCWE4gT_MVmU" alt="Uploaded restaurant bill preview" class="w-full h-52 object-cover" data-stitch-original-src="9e6e63977454d131===../../images/bill_sample.jpg">
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-surface border border-surface-border font-label text-label-md text-deep-ink">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload_file</span>
+          Upload File
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-teal-deep text-on-teal-deep font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_camera</span>
+          Take Photo
+        </button>
+      </div>
+    </section>
+
+    <!-- Editable Extracted Bill Details -->
+    <section class="bg-surface rounded-md border border-surface-border p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-surface-border pb-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-sm text-deep-ink">Extracted Items</h2>
+          <p class="font-body text-body-sm text-ink-muted">Tap any field to edit before saving.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-coral-tint text-coral-deep font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_circle</span>
+          Add Dish
+        </button>
+      </div>
+
+      <!-- Place & Bill Metadata -->
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-ink-muted">Restaurant Name</span>
+          <input type="text" value="Nawab&#39;s Courtyard" class="rounded bg-vanilla-cream border border-surface-border px-3 py-2 font-body text-body-md text-deep-ink">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-ink-muted">Bill Date</span>
+            <input type="text" value="14 Dec 2026" class="rounded bg-vanilla-cream border border-surface-border px-3 py-2 font-mono text-body-sm text-deep-ink">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-ink-muted">City</span>
+            <input type="text" value="Vijayawada" class="rounded bg-vanilla-cream border border-surface-border px-3 py-2 font-body text-body-sm text-deep-ink">
+          </label>
+        </div>
+      </div>
+
+      <!-- Extracted Line Items (Mobile Stacked Rows) -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="bg-surface-warm p-gutter-sm rounded flex flex-col gap-gutter-xs">
+          <input type="text" value="Chicken Dum Biryani" aria-label="Dish name" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1.5 font-body text-body-md text-deep-ink">
+          <div class="flex items-center gap-gutter-sm">
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">Qty</span>
+              <input type="number" value="1" class="w-16 rounded bg-surface border border-surface-border px-2 py-1 text-center font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">₹</span>
+              <input type="text" value="280" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1 text-right font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <button type="button" aria-label="Remove item" class="w-8 h-8 rounded flex items-center justify-center text-ink-muted hover:text-error shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-warm p-gutter-sm rounded flex flex-col gap-gutter-xs">
+          <input type="text" value="Alfredo Pasta" aria-label="Dish name" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1.5 font-body text-body-md text-deep-ink">
+          <div class="flex items-center gap-gutter-sm">
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">Qty</span>
+              <input type="number" value="1" class="w-16 rounded bg-surface border border-surface-border px-2 py-1 text-center font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">₹</span>
+              <input type="text" value="350" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1 text-right font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <button type="button" aria-label="Remove item" class="w-8 h-8 rounded flex items-center justify-center text-ink-muted hover:text-error shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-warm p-gutter-sm rounded flex flex-col gap-gutter-xs">
+          <input type="text" value="Chocolate Brownie" aria-label="Dish name" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1.5 font-body text-body-md text-deep-ink">
+          <div class="flex items-center gap-gutter-sm">
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">Qty</span>
+              <input type="number" value="1" class="w-16 rounded bg-surface border border-surface-border px-2 py-1 text-center font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <label class="flex items-center gap-1.5 flex-1">
+              <span class="font-label text-label-sm text-ink-muted">₹</span>
+              <input type="text" value="180" class="w-full rounded bg-surface border border-surface-border px-2.5 py-1 text-right font-mono text-body-md text-deep-ink tabular-nums">
+            </label>
+            <button type="button" aria-label="Remove item" class="w-8 h-8 rounded flex items-center justify-center text-ink-muted hover:text-error shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Totals Breakdown -->
+      <div class="border-t border-surface-border pt-gutter-sm flex flex-col gap-1">
+        <div class="flex justify-between font-body text-body-sm text-ink-muted">
+          <span>Subtotal</span>
+          <span class="font-mono tabular-nums">₹810</span>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-ink-muted">
+          <span>Taxes &amp; Service Charge</span>
+          <span class="font-mono tabular-nums">₹130</span>
+        </div>
+        <div class="flex justify-between font-title text-title-md text-deep-ink pt-1">
+          <span>Final Bill Total</span>
+          <span class="font-mono tabular-nums">₹940</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <a href="../dish-review-mobile/DishReviewMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3 px-gutter-lg rounded-full bg-coral-deep text-on-coral-deep font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          Confirm &amp; Review 3 Dishes
+        </a>
+        <a href="../my-journal/MyJournal.html" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-lg rounded-full bg-surface border border-surface-border font-label text-label-md text-deep-ink">
+          Save Draft
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-surface-border px-gutter-sm py-2 flex items-center justify-around">
+    <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../my-journal/MyJournal.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-sm">Journal</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-coral-deep">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+      <span class="font-label text-label-sm">Add</span>
+    </a>
+    <a href="../wishlist-favourites/WishlistFavourites.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+      <span class="font-label text-label-sm">Wishlist</span>
+    </a>
+    <a href="../settings-auth/SettingsAuth.html" class="flex flex-col items-center gap-0.5 text-ink-muted">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm">Profile</span>
+    </a>
+  </nav>
+
+
+
+</body></html>
